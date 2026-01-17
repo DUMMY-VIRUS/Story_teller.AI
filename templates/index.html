@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="title-line">Discover the</span>
+            <span class="title-line gradient-text">Magic of Stories</span>
+        </h1>
+        <p class="hero-subtitle">AI-powered retelling of folk tales, history, and traditions from cultures around the
+            world</p>
+        <div class="hero-modes">
+            <div class="mode-card active" data-mode="text">
+                <span class="mode-icon">📖</span>
+                <span class="mode-label">Interactive Text</span>
+            </div>
+            <div class="mode-card" data-mode="audio">
+                <span class="mode-icon">🔊</span>
+                <span class="mode-label">Audio Narration</span>
+            </div>
+            <div class="mode-card" data-mode="visual">
+                <span class="mode-icon">🎨</span>
+                <span class="mode-label">Visual Stories</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-decoration">
+        <div class="floating-element" style="--delay: 0s">🏛️</div>
+        <div class="floating-element" style="--delay: 1s">🐉</div>
+        <div class="floating-element" style="--delay: 2s">🌸</div>
+        <div class="floating-element" style="--delay: 3s">⚔️</div>
+        <div class="floating-element" style="--delay: 4s">🎭</div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="filters-section">
+    <div class="container">
+        <div class="filter-group">
+            <h3 class="filter-title">Category</h3>
+            <div class="filter-pills">
+                <button class="filter-pill {% if current_category == 'all' %}active{% endif %}" data-category="all">All
+                    Stories</button>
+                <button class="filter-pill {% if current_category == 'folktale' %}active{% endif %}"
+                    data-category="folktale">🧚 Folk Tales</button>
+                <button class="filter-pill {% if current_category == 'history' %}active{% endif %}"
+                    data-category="history">📜 History</button>
+                <button class="filter-pill {% if current_category == 'tradition' %}active{% endif %}"
+                    data-category="tradition">🎎 Traditions</button>
+                <button class="filter-pill {% if current_category == 'mythology' %}active{% endif %}"
+                    data-category="mythology">⚡ Mythology</button>
+            </div>
+        </div>
+        <div class="filter-group">
+            <h3 class="filter-title">Region</h3>
+            <div class="filter-pills">
+                <button class="filter-pill {% if current_region == 'all' %}active{% endif %}" data-region="all">🌍 All
+                    Regions</button>
+                <button class="filter-pill {% if current_region == 'india' %}active{% endif %}" data-region="india">🇮🇳
+                    India</button>
+                <button class="filter-pill {% if current_region == 'japan' %}active{% endif %}" data-region="japan">🇯🇵
+                    Japan</button>
+                <button class="filter-pill {% if current_region == 'africa' %}active{% endif %}" data-region="africa">🌍
+                    Africa</button>
+                <button class="filter-pill {% if current_region == 'europe' %}active{% endif %}"
+                    data-region="europe">🇪🇺 Europe</button>
+                <button class="filter-pill {% if current_region == 'middleeast' %}active{% endif %}"
+                    data-region="middleeast">🕌 Middle East</button>
+                <button class="filter-pill {% if current_region == 'americas' %}active{% endif %}"
+                    data-region="americas">🌎 Americas</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stories Grid -->
+<section class="stories-section">
+    <div class="container">
+        <h2 class="section-title">Featured Stories</h2>
+        <div class="stories-grid" id="storiesGrid">
+            {% for story in stories %}
+            <article class="story-card" data-id="{{ story.id }}">
+                <img src="{{ story.thumbnail }}" alt="{{ story.title }}" class="story-card-image" loading="lazy">
+                <div class="story-card-content">
+                    <div class="story-card-badges">
+                        <span class="badge region">{{ get_region_label(story.region) }}</span>
+                        <span class="badge category">{{ get_category_label(story.category) }}</span>
+                    </div>
+                    <h3 class="story-card-title">{{ story.title }}</h3>
+                    <p class="story-card-desc">{{ story.description }}</p>
+                    <div class="story-card-footer">
+                        <span class="read-time">🕐 {{ story.readTime }}</span>
+                        <button class="story-card-btn">Explore Story</button>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Story Viewer Modal -->
+<div class="modal" id="storyModal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <div class="story-viewer">
+            <div class="story-header">
+                <span class="story-region-badge" id="storyRegion"></span>
+                <span class="story-category-badge" id="storyCategory"></span>
+            </div>
+            <h2 class="story-title" id="storyTitle"></h2>
+
+            <!-- Mode Selector -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-view="text">
+                    <span>📖</span> Read
+                </button>
+                <button class="mode-btn" data-view="audio">
+                    <span>🔊</span> Listen
+                </button>
+                <button class="mode-btn" data-view="visual">
+                    <span>🎨</span> Watch
+                </button>
+            </div>
+
+            <!-- Story Content Area -->
+            <div class="story-content-area">
+                <!-- Text Mode -->
+                <div class="story-mode text-mode active" id="textMode">
+                    <div class="story-text" id="storyText"></div>
+                    <div class="story-actions">
+                        <button class="action-btn" id="regenerateBtn">
+                            <span>🔄</span> Retell Story
+                        </button>
+                        <button class="action-btn" id="favoriteBtn">
+                            <span>❤️</span> Favorite
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio Mode -->
+                <div class="story-mode audio-mode" id="audioMode">
+                    <div class="audio-visualizer" id="audioVisualizer">
+                        <div class="audio-wave"></div>
+                        <div class="audio-wave"></div>
+                        <div class="audio-wave"></div>
+                        <div class="audio-wave"></div>
+                        <div class="audio-wave"></div>
+                    </div>
+                    <div class="audio-controls">
+                        <button class="audio-btn" id="playPauseBtn">
+                            <span class="play-icon">▶️</span>
+                            <span class="pause-icon" style="display:none">⏸️</span>
+                        </button>
+                        <input type="range" class="audio-speed" id="audioSpeed" min="0.5" max="2" step="0.1" value="1">
+                        <span class="speed-label">1x</span>
+                    </div>
+                    <div class="audio-text" id="audioText"></div>
+                </div>
+
+                <!-- Visual Mode -->
+                <div class="story-mode visual-mode" id="visualMode">
+                    <div class="visual-scene" id="visualScene">
+                        <img class="scene-image" id="sceneImage" src="" alt="Story scene">
+                        <div class="scene-caption" id="sceneCaption"></div>
+                    </div>
+                    <div class="visual-nav">
+                        <button class="visual-nav-btn" id="prevScene">◀ Previous</button>
+                        <span class="scene-counter" id="sceneCounter">1 / 5</span>
+                        <button class="visual-nav-btn" id="nextScene">Next ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loader"></div>
+                <p>AI is crafting your story...</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

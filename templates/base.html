@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Cultural Storyteller | AI-Powered Folk Tales & Traditions{% endblock %}</title>
+    <meta name="description"
+        content="Experience folk tales, history, and traditions retold through AI in interactive text, audio, and visual formats. Explore cultures from around the world.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">📜</span>
+            <span class="logo-text">Cultural Storyteller</span>
+        </div>
+        <nav class="nav">
+            <button class="nav-btn active" data-section="explore">Explore</button>
+            <button class="nav-btn" data-section="favorites">Favorites</button>
+            <button class="nav-btn" data-section="history">History</button>
+        </nav>
+        <button class="settings-btn" id="settingsBtn" title="API Settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                    d="M12 1v6m0 6v10M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m6 0h10M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24">
+                </path>
+            </svg>
+        </button>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <!-- Settings Modal -->
+    <div class="modal settings-modal" id="settingsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content settings-content">
+            <button class="modal-close" id="closeSettings">&times;</button>
+            <h2 class="settings-title">⚙️ API Settings</h2>
+            <p class="settings-desc">Enter your Google Gemini API key to enable AI-powered storytelling. Without an API
+                key, pre-written stories will be used.</p>
+            <div class="settings-form">
+                <label class="settings-label">
+                    Gemini API Key
+                    <input type="password" class="settings-input" id="apiKeyInput" placeholder="Enter your API key...">
+                </label>
+                <div class="settings-actions">
+                    <button class="settings-btn secondary" id="clearApiKey">Clear Key</button>
+                    <button class="settings-btn primary" id="saveApiKey">Save Key</button>
+                </div>
+            </div>
+            <div class="api-status" id="apiStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Demo Mode (No API Key)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>
